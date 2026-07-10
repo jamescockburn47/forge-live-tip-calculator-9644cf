@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="card">
+        <header class="header">
+            <h1>Tip Calculator</h1>
+            <p class="subtitle">Calculate and split your bill instantly</p>
+        </header>
+
+        <section class="field">
+            <label for="bill">Bill amount</label>
+            <div class="input-wrap has-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="bill" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autocomplete="off">
+            </div>
+        </section>
+
+        <section class="field">
+            <label>Select tip %</label>
+            <div class="tip-group" role="radiogroup" aria-label="Tip percentage">
+                <button type="button" class="tip-btn" data-tip="10" aria-pressed="false">10%</button>
+                <button type="button" class="tip-btn" data-tip="15" aria-pressed="false">15%</button>
+                <button type="button" class="tip-btn" data-tip="20" aria-pressed="true">20%</button>
+                <button type="button" class="tip-btn" data-tip="25" aria-pressed="false">25%</button>
+                <div class="tip-btn custom-wrap" data-tip="custom">
+                    <input type="number" id="customTip" inputmode="decimal" min="0" step="0.1" placeholder="Custom" aria-label="Custom tip percentage">
+                    <span>%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="field">
+            <label for="people">Number of people</label>
+            <div class="input-wrap has-suffix">
+                <button type="button" id="decPeople" class="step-btn" aria-label="Decrease people">−</button>
+                <input type="number" id="people" inputmode="numeric" min="1" step="1" value="1" autocomplete="off">
+                <button type="button" id="incPeople" class="step-btn" aria-label="Increase people">+</button>
+            </div>
+        </section>
+
+        <section class="results" aria-live="polite">
+            <div class="result-row">
+                <div class="result-label">
+                    <span class="label-title">Tip</span>
+                    <small class="label-sub">total tip</small>
+                </div>
+                <div class="result-value" id="tipAmount">$0.00</div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">
+                    <span class="label-title">Total</span>
+                    <small class="label-sub">bill + tip</small>
+                </div>
+                <div class="result-value" id="totalAmount">$0.00</div>
+            </div>
+            <div class="result-row highlight">
+                <div class="result-label">
+                    <span class="label-title">Per person</span>
+                    <small class="label-sub" id="perPersonSubtitle">split 1 way</small>
+                </div>
+                <div class="result-value big" id="perPerson">$0.00</div>
+            </div>
+        </section>
+
+        <button type="button" id="reset" class="reset-btn">Reset</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
